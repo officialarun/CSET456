@@ -1,0 +1,137 @@
+==============================================================================
+                    SPECIAL TOPICS IN DEVOPS - LAB 7
+               GITHUB ISSUE CLASSIFICATION WITH AN LSTM
+==============================================================================
+Device: NVIDIA GeForce RTX 4050 Laptop GPU
+
+##############################################################################
+# STEP 1 — DATA
+##############################################################################
+{
+  "train_rows_read": 1275881,
+  "class_shares": {
+    "bug": 0.5258727106995088,
+    "feature": 0.37010975161476656,
+    "question": 0.05960430479018027,
+    "documentation": 0.04441323289554434
+  },
+  "published_shares": {
+    "bug": 0.526,
+    "feature": 0.37,
+    "question": 0.06,
+    "documentation": 0.044
+  },
+  "removed_because_in_test": 27750,
+  "removed_as_repeat": 38451,
+  "train_sizes": {
+    "10000": 10000,
+    "30000": 30001,
+    "100000": 100000
+  },
+  "validation_size": 10000,
+  "test_size": 142320,
+  "test_class_counts": {
+    "bug": 74781,
+    "feature": 52797,
+    "question": 8490,
+    "documentation": 6252
+  }
+}
+
+##############################################################################
+# STEP 2 — CORRECTNESS CHECKS
+##############################################################################
+  [PASS] no_overlap_between_splits
+  [PASS] initial_loss
+  [PASS] overfit_small_batch
+
+##############################################################################
+# STEP 3 — TRAINING
+##############################################################################
+  size  10000  seed 0
+    epoch 1: loss 0.905  val macro-F1 0.4054  (3s)
+    epoch 2: loss 0.522  val macro-F1 0.5647  (3s)
+    epoch 3: loss 0.345  val macro-F1 0.5957  (3s)
+    epoch 4: loss 0.216  val macro-F1 0.6183  (3s)
+    epoch 5: loss 0.130  val macro-F1 0.5687  (3s)
+    epoch 6: loss 0.080  val macro-F1 0.5832  (3s)
+    test macro-F1 0.6207  micro-F1 0.7670
+  [PASS] beats_majority_class
+  size  30000  seed 0
+    epoch 1: loss 0.655  val macro-F1 0.6500  (9s)
+    epoch 2: loss 0.435  val macro-F1 0.6396  (9s)
+    epoch 3: loss 0.342  val macro-F1 0.6847  (9s)
+    epoch 4: loss 0.260  val macro-F1 0.6671  (9s)
+    epoch 5: loss 0.190  val macro-F1 0.6646  (9s)
+    test macro-F1 0.6820  micro-F1 0.8103
+  [PASS] beats_majority_class
+  size 100000  seed 0
+    epoch 1: loss 0.537  val macro-F1 0.7103  (30s)
+    epoch 2: loss 0.410  val macro-F1 0.7306  (30s)
+    epoch 3: loss 0.342  val macro-F1 0.7249  (30s)
+    epoch 4: loss 0.277  val macro-F1 0.7076  (30s)
+    test macro-F1 0.7290  micro-F1 0.8465
+  [PASS] beats_majority_class
+  size  10000  seed 1
+    epoch 1: loss 0.896  val macro-F1 0.4054  (3s)
+    epoch 2: loss 0.537  val macro-F1 0.5954  (3s)
+    epoch 3: loss 0.359  val macro-F1 0.6126  (3s)
+    epoch 4: loss 0.221  val macro-F1 0.5777  (3s)
+    epoch 5: loss 0.144  val macro-F1 0.5975  (3s)
+    test macro-F1 0.6107  micro-F1 0.8000
+  [PASS] beats_majority_class
+  size  30000  seed 1
+    epoch 1: loss 0.665  val macro-F1 0.6477  (9s)
+    epoch 2: loss 0.435  val macro-F1 0.6939  (9s)
+    epoch 3: loss 0.340  val macro-F1 0.6894  (9s)
+    epoch 4: loss 0.258  val macro-F1 0.6792  (9s)
+    test macro-F1 0.6927  micro-F1 0.8293
+  [PASS] beats_majority_class
+  size 100000  seed 1
+    epoch 1: loss 0.547  val macro-F1 0.7139  (30s)
+    epoch 2: loss 0.414  val macro-F1 0.7297  (30s)
+    epoch 3: loss 0.348  val macro-F1 0.7067  (30s)
+    epoch 4: loss 0.285  val macro-F1 0.7150  (30s)
+    test macro-F1 0.7240  micro-F1 0.8486
+  [PASS] beats_majority_class
+  size  10000  seed 2
+    epoch 1: loss 0.924  val macro-F1 0.3976  (3s)
+    epoch 2: loss 0.614  val macro-F1 0.5471  (3s)
+    epoch 3: loss 0.405  val macro-F1 0.5918  (3s)
+    epoch 4: loss 0.257  val macro-F1 0.5994  (3s)
+    epoch 5: loss 0.163  val macro-F1 0.5901  (3s)
+    epoch 6: loss 0.096  val macro-F1 0.5869  (3s)
+    test macro-F1 0.5987  micro-F1 0.7888
+  [PASS] beats_majority_class
+  size  30000  seed 2
+    epoch 1: loss 0.667  val macro-F1 0.6531  (9s)
+    epoch 2: loss 0.433  val macro-F1 0.6612  (9s)
+    epoch 3: loss 0.337  val macro-F1 0.6657  (9s)
+    epoch 4: loss 0.255  val macro-F1 0.6601  (9s)
+    epoch 5: loss 0.190  val macro-F1 0.6487  (9s)
+    test macro-F1 0.6736  micro-F1 0.8215
+  [PASS] beats_majority_class
+  size 100000  seed 2
+    epoch 1: loss 0.536  val macro-F1 0.6861  (30s)
+    epoch 2: loss 0.414  val macro-F1 0.7071  (30s)
+    epoch 3: loss 0.350  val macro-F1 0.7270  (30s)
+    epoch 4: loss 0.286  val macro-F1 0.6973  (30s)
+    epoch 5: loss 0.227  val macro-F1 0.6956  (30s)
+    test macro-F1 0.7188  micro-F1 0.8440
+  [PASS] beats_majority_class
+
+##############################################################################
+# STEP 4 — SUMMARY (mean ± std over seeds)
+##############################################################################
+
+  train         macro-F1         micro-F1  train s  GPU MB
+  10000   0.6100 ±0.0110   0.7853 ±0.0168       17     451
+  30000   0.6828 ±0.0096   0.8204 ±0.0096       42     452
+ 100000   0.7239 ±0.0051   0.8464 ±0.0023      130     452
+
+##############################################################################
+# STEP 5 — PLOTS
+##############################################################################
+  written to /home/arun/DEVOPS/CSET456Lab/lab7/output
+
+Execution time: 804 seconds

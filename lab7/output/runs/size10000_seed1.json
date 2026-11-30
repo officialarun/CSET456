@@ -1,0 +1,109 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.89593505859375,
+      "val_macro_f1": 0.40540975885594993,
+      "val_micro_f1": 0.7739,
+      "epoch_seconds": 3.097733144000813,
+      "cumulative_seconds": 3.097733144000813
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.536717724609375,
+      "val_macro_f1": 0.595442909029865,
+      "val_micro_f1": 0.8099,
+      "epoch_seconds": 3.002218219000497,
+      "cumulative_seconds": 6.09995136300131
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3586576904296875,
+      "val_macro_f1": 0.6125547337625583,
+      "val_micro_f1": 0.8032,
+      "epoch_seconds": 3.0643965720009874,
+      "cumulative_seconds": 9.164347935002297
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.220509716796875,
+      "val_macro_f1": 0.5776886255499553,
+      "val_micro_f1": 0.7857,
+      "epoch_seconds": 3.0396533259990974,
+      "cumulative_seconds": 12.204001261001395
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.144318994140625,
+      "val_macro_f1": 0.5975099028065088,
+      "val_micro_f1": 0.7827,
+      "epoch_seconds": 3.009476913000981,
+      "cumulative_seconds": 15.213478174002375
+    }
+  ],
+  "best_epoch": 3,
+  "seconds_to_best_epoch": 9.164347935002297,
+  "train_seconds": 15.213478174002375,
+  "examples_per_second": 3286.5594197546975,
+  "peak_gpu_mb": 450.751953125,
+  "test": {
+    "macro_f1": 0.61069299769649,
+    "micro_f1": 0.7999789207419898,
+    "per_class": {
+      "bug": {
+        "precision": 0.8476850352910704,
+        "recall": 0.8752758053516267,
+        "f1": 0.8612595068291271
+      },
+      "feature": {
+        "precision": 0.7715593906841596,
+        "recall": 0.829838816599428,
+        "f1": 0.7996386267817707
+      },
+      "question": {
+        "precision": 0.5075757575757576,
+        "recall": 0.3551236749116608,
+        "f1": 0.41787941787941785
+      },
+      "documentation": {
+        "precision": 0.6600840336134454,
+        "recall": 0.25127959053103005,
+        "f1": 0.3639944392956441
+      }
+    },
+    "confusion": [
+      [
+        65454,
+        7838,
+        1347,
+        142
+      ],
+      [
+        7475,
+        43813,
+        987,
+        522
+      ],
+      [
+        3162,
+        2168,
+        3015,
+        145
+      ],
+      [
+        1124,
+        2966,
+        591,
+        1571
+      ]
+    ]
+  },
+  "train_size": 10000,
+  "seed": 1,
+  "majority_check": {
+    "check": "beats_majority_class",
+    "passed": true,
+    "model_micro_f1": 0.7999789207419898,
+    "majority_micro_f1": 0.5254426644182125
+  }
+}
