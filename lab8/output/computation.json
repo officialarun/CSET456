@@ -1,0 +1,10 @@
+{
+  "parameters": 66956548,
+  "size_on_disk_mb": 255.45357036590576,
+  "gpu_issues_per_second": 229.26301942982238,
+  "inference_peak_gpu_mb": 796.87939453125,
+  "gpu_issues_per_second_fp16": 575.781681030997,
+  "gpu_latency_ms": 4.068108999490505,
+  "cpu_latency_ms": 41.64467100054026,
+  "cpu_threads": 4
+}

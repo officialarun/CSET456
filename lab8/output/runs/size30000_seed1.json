@@ -1,0 +1,93 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5918449202734909,
+      "val_macro_f1": 0.6809768693644217,
+      "val_micro_f1": 0.8522,
+      "epoch_seconds": 128.13809438099997,
+      "cumulative_seconds": 128.13809438099997
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3949315296260958,
+      "val_macro_f1": 0.7339830638615189,
+      "val_micro_f1": 0.8602,
+      "epoch_seconds": 128.18429834100243,
+      "cumulative_seconds": 256.3223927220024
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3205508709605513,
+      "val_macro_f1": 0.7374746144314778,
+      "val_micro_f1": 0.8626,
+      "epoch_seconds": 128.18548451300012,
+      "cumulative_seconds": 384.5078772350025
+    }
+  ],
+  "best_epoch": 3,
+  "seconds_to_best_epoch": 384.5078772350025,
+  "train_seconds": 384.5078772350025,
+  "examples_per_second": 234.07322795884414,
+  "peak_gpu_mb": 2523.271484375,
+  "test": {
+    "macro_f1": 0.7341203549950779,
+    "micro_f1": 0.8587900505902192,
+    "per_class": {
+      "bug": {
+        "precision": 0.8881074663844943,
+        "recall": 0.9203273558791671,
+        "f1": 0.9039303890986702
+      },
+      "feature": {
+        "precision": 0.861925870036782,
+        "recall": 0.8654847813322727,
+        "f1": 0.8637016595471214
+      },
+      "question": {
+        "precision": 0.6353245961597074,
+        "recall": 0.49104829210836276,
+        "f1": 0.5539463194259898
+      },
+      "documentation": {
+        "precision": 0.673652124214136,
+        "recall": 0.5655790147152912,
+        "f1": 0.6149030519085297
+      }
+    },
+    "confusion": [
+      [
+        68823,
+        4359,
+        1089,
+        510
+      ],
+      [
+        4969,
+        45695,
+        1049,
+        1084
+      ],
+      [
+        2763,
+        1439,
+        4169,
+        119
+      ],
+      [
+        939,
+        1522,
+        255,
+        3536
+      ]
+    ]
+  },
+  "train_size": 30000,
+  "seed": 1,
+  "majority_check": {
+    "check": "beats_majority_class",
+    "passed": true,
+    "model_micro_f1": 0.8587900505902192,
+    "majority_micro_f1": 0.5254426644182125
+  }
+}

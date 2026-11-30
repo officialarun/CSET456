@@ -1,0 +1,19 @@
+[
+  {
+    "check": "same_split_as_lab7",
+    "passed": true
+  },
+  {
+    "check": "initial_loss",
+    "passed": true,
+    "loss": 1.4745549112558365,
+    "ln_classes": 1.3862943611198906
+  },
+  {
+    "check": "overfit_small_batch",
+    "passed": true,
+    "examples": 32,
+    "accuracy": 1.0,
+    "steps": 43
+  }
+]
