@@ -135,3 +135,96 @@ Device: NVIDIA GeForce RTX 4050 Laptop GPU
   written to /home/arun/DEVOPS/CSET456Lab/lab7/output
 
 Execution time: 804 seconds
+
+
+----- Rerun to re-measure computation cost in a separate process; this replaces the cost figures above -----
+
+==============================================================================
+                    SPECIAL TOPICS IN DEVOPS - LAB 7
+               GITHUB ISSUE CLASSIFICATION WITH AN LSTM
+==============================================================================
+Device: NVIDIA GeForce RTX 4050 Laptop GPU
+
+##############################################################################
+# STEP 1 — DATA
+##############################################################################
+{
+  "train_rows_read": 1275881,
+  "class_shares": {
+    "bug": 0.5258727106995088,
+    "feature": 0.37010975161476656,
+    "question": 0.05960430479018027,
+    "documentation": 0.04441323289554434
+  },
+  "published_shares": {
+    "bug": 0.526,
+    "feature": 0.37,
+    "question": 0.06,
+    "documentation": 0.044
+  },
+  "removed_because_in_test": 27750,
+  "removed_as_repeat": 38451,
+  "train_sizes": {
+    "10000": 10000,
+    "30000": 30001,
+    "100000": 100000
+  },
+  "validation_size": 10000,
+  "test_size": 142320,
+  "test_class_counts": {
+    "bug": 74781,
+    "feature": 52797,
+    "question": 8490,
+    "documentation": 6252
+  }
+}
+
+##############################################################################
+# STEP 2 — CORRECTNESS CHECKS
+##############################################################################
+  [PASS] no_overlap_between_splits
+  [PASS] initial_loss
+  [PASS] overfit_small_batch
+
+##############################################################################
+# STEP 3 — TRAINING
+##############################################################################
+  size  10000  seed 0: already done
+  size  30000  seed 0: already done
+  size 100000  seed 0: already done
+  size  10000  seed 1: already done
+  size  30000  seed 1: already done
+  size 100000  seed 1: already done
+  size  10000  seed 2: already done
+  size  30000  seed 2: already done
+  size 100000  seed 2: already done
+
+##############################################################################
+# STEP 4 — SUMMARY (mean ± std over seeds)
+##############################################################################
+
+  train         macro-F1         micro-F1  train s  GPU MB
+  10000   0.6100 ±0.0110   0.7853 ±0.0168       17     451
+  30000   0.6828 ±0.0096   0.8204 ±0.0096       42     452
+ 100000   0.7239 ±0.0051   0.8464 ±0.0023      130     452
+
+##############################################################################
+# STEP 5 — COMPUTATION COST
+##############################################################################
+{
+  "parameters": 6211588,
+  "size_on_disk_mb": 23.698861122131348,
+  "gpu_issues_per_second": 4415.087704232352,
+  "inference_peak_gpu_mb": 228.01904296875,
+  "gpu_issues_per_second_fp16": 6356.537394060821,
+  "gpu_latency_ms": 2.303732002474135,
+  "cpu_latency_ms": 4.642738000256941,
+  "cpu_threads": 4
+}
+
+##############################################################################
+# STEP 6 — PLOTS
+##############################################################################
+  written to /home/arun/DEVOPS/CSET456Lab/lab7/output
+
+Execution time: 54 seconds

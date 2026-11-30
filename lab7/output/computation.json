@@ -1,9 +1,10 @@
 {
   "parameters": 6211588,
   "size_on_disk_mb": 23.698861122131348,
-  "gpu_issues_per_second": 4402.803317333268,
-  "inference_peak_gpu_mb": 308.3310546875,
-  "gpu_latency_ms": 2.48892699892167,
-  "cpu_latency_ms": 4.876052998952218,
+  "gpu_issues_per_second": 4415.087704232352,
+  "inference_peak_gpu_mb": 228.01904296875,
+  "gpu_issues_per_second_fp16": 6356.537394060821,
+  "gpu_latency_ms": 2.303732002474135,
+  "cpu_latency_ms": 4.642738000256941,
   "cpu_threads": 4
 }

@@ -91,7 +91,7 @@ F1 by class:
 ## 6. Observations
 
 1. **Data helps a lot.** Going from 10K to 100K issues raises macro-F1 by 0.11.
-2. **The rare classes are the hard ones.** `question` and `documentation` gain the most from extra data but stay far behind `bug` and `feature`. In the confusion matrix, 26% of true questions are called bugs and 29% of true documentation issues are called features.
+2. **The rare classes are the hard ones.** `question` and `documentation` gain the most from extra data but stay far behind `bug` and `feature`. In the confusion matrix (seed 0), 26% of true questions are called bugs and 29% of true documentation issues are called features.
 3. **It overfits quickly.** At 100K the best epoch is the 2nd or 3rd, while training loss keeps falling.
 4. **The score is sensible.** The competition page reports micro-F1 0.851 for fastText trained on the full 1.28M issues; this LSTM reaches 0.846 on 100K.
 
@@ -112,8 +112,9 @@ F1 by class:
 | `src/data.py` | Leak removal and splits (used by Lab 8 too) |
 | `src/lstm_model.py` | Vocabulary and model |
 | `src/engine.py`, `src/metrics.py`, `src/measure.py`, `src/checks.py`, `src/runner.py` | Training, scoring, cost measurement, checks and the size × seed loop (used by Lab 8 too) |
+| `src/measure_lstm.py` | Measures the saved model in a separate process |
 | `src/plots.py`, `src/main.py` | Figures and entry point |
 | `output/summary.csv`, `output/runs/` | Averages, and one file per training run |
-| `output/computation.json` | Model size and inference speed |
+| `output/computation.json` | Model size, inference speed and memory, compared in [Lab 8](../lab8/README.md) |
 | `output/split_report.json`, `output/split_manifest.json` | What was removed and which issues were chosen |
 | `output/correctness_report.json`, `output/run_log.txt` | Checks and console output |

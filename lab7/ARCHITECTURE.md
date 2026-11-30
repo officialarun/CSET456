@@ -20,10 +20,16 @@ Data flow from the raw issue reports to the LSTM results, as orchestrated by `sr
                                   ▼
    lstm_model.py ──▶ ┌──────────────────────────────────┐ ◀── engine.py *  (train, predict)
   (vocabulary and    │           runner.py *            │ ◀── metrics.py * (F1)
-   BiLSTM)           │     3 sizes × 3 seeds            │ ◀── measure.py * (size, speed)
+   BiLSTM)           │     3 sizes × 3 seeds            │
                      └──────────────────────────────────┘
                                   │
-                                  ├──▶ runs/*.json, summary.csv, computation.json
+                                  ├──▶ runs/*.json, summary.csv, models/model.pt
+                                  ▼
+                 ┌──────────────────────────────────┐
+                 │  measure_lstm.py, own process    │ ◀── measure.py * (size, speed, memory)
+                 └──────────────────────────────────┘
+                                  │
+                                  ├──▶ computation.json
                                   ▼
                  ┌──────────────────────────────────┐
                  │             plots.py             │──▶ *.png

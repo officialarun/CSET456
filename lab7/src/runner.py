@@ -16,7 +16,6 @@ import torch
 from checks import check_beats_majority, require_passed
 from data import LABELS, TRAIN_SIZES, train_subset
 from engine import fit, predict
-from measure import measure
 from metrics import classification_metrics
 
 SEEDS = [0, 1, 2]
@@ -71,8 +70,6 @@ def run_all(build, train, validation, test, report, output_dir, model_dir):
 
             if size == max(TRAIN_SIZES) and seed == SEEDS[0]:
                 torch.save(model.state_dict(), model_dir / "model.pt")
-                cost = measure(model, encode, test.texts, pad_id)
-                (output_dir / "computation.json").write_text(json.dumps(cost, indent=2))
 
             path.write_text(json.dumps(result, indent=2))
             # Checked after saving, so a failure never discards a finished run.

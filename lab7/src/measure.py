@@ -1,10 +1,14 @@
 """Computation cost of a trained model: size and inference speed.
 
 Inference is timed end to end (text to prediction, so tokenisation counts), in
-full precision, for both models.
+full precision, for both models; GPU throughput is also timed in half precision.
+
+Run it in a process that has not trained anything, or leftover optimizer and
+gradient tensors are counted in the inference memory.
 """
 
 import copy
+import json
 import statistics
 import tempfile
 import time
@@ -13,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from engine import DEVICE, collate, synchronize
+from engine import DEVICE, autocast, collate, synchronize
 
 THROUGHPUT_ISSUES = 4096
 THROUGHPUT_BATCH = 64
@@ -53,11 +57,13 @@ def measure(model, encode, texts, pad_id):
         "size_on_disk_mb": size_on_disk_mb(model),
     }
 
-    def run_batches():
+    def run_batches(half_precision=False):
         for start in range(0, len(sample), THROUGHPUT_BATCH):
             sequences = encode(sample[start:start + THROUGHPUT_BATCH])
             input_ids, mask = collate(sequences, range(len(sequences)), pad_id)
-            model(input_ids, mask).argmax(dim=1).cpu()
+            with autocast(half_precision):
+                logits = model(input_ids, mask)
+            logits.argmax(dim=1).cpu()
 
     run_batches()  # warm-up
     synchronize()
@@ -70,6 +76,13 @@ def measure(model, encode, texts, pad_id):
     if DEVICE.type == "cuda":
         results["inference_peak_gpu_mb"] = torch.cuda.max_memory_allocated() / 1024**2
 
+    run_batches(half_precision=True)  # warm-up
+    synchronize()
+    started = time.perf_counter()
+    run_batches(half_precision=True)
+    synchronize()
+    results["gpu_issues_per_second_fp16"] = len(sample) / (time.perf_counter() - started)
+
     results["gpu_latency_ms"] = latency_ms(model, encode, sample[:LATENCY_ISSUES], pad_id, DEVICE)
 
     threads = torch.get_num_threads()
@@ -80,3 +93,11 @@ def measure(model, encode, texts, pad_id):
     results["cpu_threads"] = CPU_THREADS
     torch.set_num_threads(threads)
     return results
+
+
+def measure_saved(model, encode, texts, pad_id, model_dir, output_dir):
+    """Load the saved weights, measure them and write computation.json."""
+    model.load_state_dict(torch.load(model_dir / "model.pt", map_location="cpu"))
+    cost = measure(model.to(DEVICE), encode, texts, pad_id)
+    (output_dir / "computation.json").write_text(json.dumps(cost, indent=2))
+    print(json.dumps(cost, indent=2))
