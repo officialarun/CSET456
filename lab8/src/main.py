@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -24,6 +25,15 @@ def print_step(title):
     print("\n" + "#" * 78)
     print(f"# {title}")
     print("#" * 78)
+
+
+def measure_cost():
+    """In a separate process, so that nothing left over from training is counted."""
+    if not (MODEL_DIR / "model.pt").exists():
+        print("  no saved model (models/ is not in git): keeping output/computation.json")
+        return
+    script = Path(__file__).resolve().parent / "measure_distilbert.py"
+    subprocess.run([sys.executable, str(script)], check=True)
 
 
 def build(seed, train):
@@ -85,7 +95,10 @@ def main():
     print_step("STEP 4 — SUMMARY (mean ± std over seeds)")
     summarise(runs, OUTPUT_DIR)
 
-    print_step("STEP 5 — COMPARISON WITH LAB 7")
+    print_step("STEP 5 — COMPUTATION COST")
+    measure_cost()
+
+    print_step("STEP 6 — COMPARISON WITH LAB 7")
     from compare import compare
     from plots import plot_confusion, plot_validation_curves
     plot_validation_curves(runs, "DistilBERT: learning curves", OUTPUT_DIR / "validation_curves.png")

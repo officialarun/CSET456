@@ -47,6 +47,7 @@ def computation_table(summaries, costs):
         ("training_issues_per_second", "examples_per_second", largest),
         ("training_peak_gpu_mb", "peak_gpu_mb", largest),
         ("inference_issues_per_second_gpu", "gpu_issues_per_second", costs),
+        ("inference_issues_per_second_gpu_fp16", "gpu_issues_per_second_fp16", costs),
         ("inference_peak_gpu_mb", "inference_peak_gpu_mb", costs),
         ("latency_ms_gpu", "gpu_latency_ms", costs),
         ("latency_ms_cpu", "cpu_latency_ms", costs),
@@ -102,7 +103,7 @@ def plot_computation(table, path):
               ("size_on_disk_mb", "size on disk (MB)", 1),
               ("training_seconds", "training time, 100K (min)", 1 / 60),
               ("training_peak_gpu_mb", "training peak GPU (GB)", 1 / 1024),
-              ("inference_issues_per_second_gpu", "GPU throughput (issues/s)", 1),
+              ("inference_issues_per_second_gpu", "GPU throughput, fp32 (issues/s)", 1),
               ("latency_ms_gpu", "GPU latency, 1 issue (ms)", 1),
               ("latency_ms_cpu", "CPU latency, 1 issue (ms)", 1),
               ("inference_peak_gpu_mb", "inference peak GPU (MB)", 1)]
@@ -116,7 +117,7 @@ def plot_computation(table, path):
         axis.set_ylim(0, max(values) * 1.18)
         axis.set_title(title, fontsize=9)
         axis.grid(axis="x", visible=False)
-        axis.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+        axis.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,g}"))
     figure.tight_layout()
     save(figure, path)
 
@@ -136,7 +137,7 @@ def compare(lstm_output, bert_output):
     plot_per_class(summaries, bert_output / "compare_per_class_f1.png")
     plot_computation(computation, bert_output / "compare_computation.png")
 
-    print(f"\n{'measure':<34} {'LSTM':>14} {'DistilBERT':>14} {'ratio':>7}")
+    print(f"\n{'measure':<38} {'LSTM':>14} {'DistilBERT':>14} {'ratio':>7}")
     for r in computation:
-        print(f"{r['measure']:<34} {r['LSTM']:>14,.1f} {r['DistilBERT']:>14,.1f} "
+        print(f"{r['measure']:<38} {r['LSTM']:>14,.1f} {r['DistilBERT']:>14,.1f} "
               f"{r['DistilBERT_over_LSTM']:>7.2f}")
