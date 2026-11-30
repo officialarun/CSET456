@@ -4,7 +4,7 @@
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the pipeline diagram.
 
-**Short answer on this task:** all four layouts end at about the same accuracy. The single 30-node layer needed the most epochs to get there at every target and every learning rate tried. `10-10-10` was the fastest (or tied) to 95%. Five layers cost more time per epoch, so their advantage in epochs does not fully carry over to seconds.
+**Short answer on this task:** all four layouts end at about the same accuracy. The single 30-node layer needed the most epochs to get there at every target and every learning rate tried. `10-10-10` needed the fewest epochs (or tied) to reach 95%. Five layers cost more time per epoch, so their advantage in epochs does not fully carry over to seconds.
 
 ## 1. Task and data
 
