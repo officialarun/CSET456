@@ -1,0 +1,192 @@
+[
+  {
+    "check": "structure",
+    "layout": "30",
+    "passed": true,
+    "hidden_nodes": 30,
+    "parameters": 183,
+    "expected_parameters": 183,
+    "output_shape": [
+      1050,
+      3
+    ]
+  },
+  {
+    "check": "initial_loss",
+    "layout": "30",
+    "passed": true,
+    "initial_loss": 1.095949411392212,
+    "ln_classes": 1.0986122886681098
+  },
+  {
+    "check": "gradient_check",
+    "layout": "30",
+    "passed": true,
+    "tensors_checked": 4
+  },
+  {
+    "check": "overfit_small_batch",
+    "layout": "30",
+    "passed": true,
+    "points": 30,
+    "accuracy": 1.0,
+    "steps": 121
+  },
+  {
+    "check": "reproducibility",
+    "layout": "30",
+    "passed": true,
+    "losses": [
+      0.8092650771141052,
+      0.7907685041427612,
+      0.7682117819786072,
+      0.7429178357124329,
+      0.7123103141784668
+    ]
+  },
+  {
+    "check": "structure",
+    "layout": "15-15",
+    "passed": true,
+    "hidden_nodes": 30,
+    "parameters": 333,
+    "expected_parameters": 333,
+    "output_shape": [
+      1050,
+      3
+    ]
+  },
+  {
+    "check": "initial_loss",
+    "layout": "15-15",
+    "passed": true,
+    "initial_loss": 1.108604073524475,
+    "ln_classes": 1.0986122886681098
+  },
+  {
+    "check": "gradient_check",
+    "layout": "15-15",
+    "passed": true,
+    "tensors_checked": 6
+  },
+  {
+    "check": "overfit_small_batch",
+    "layout": "15-15",
+    "passed": true,
+    "points": 30,
+    "accuracy": 1.0,
+    "steps": 74
+  },
+  {
+    "check": "reproducibility",
+    "layout": "15-15",
+    "passed": true,
+    "losses": [
+      0.8293399214744568,
+      0.7768550515174866,
+      0.7076327204704285,
+      0.6038206815719604,
+      0.4797702729701996
+    ]
+  },
+  {
+    "check": "structure",
+    "layout": "10-10-10",
+    "passed": true,
+    "hidden_nodes": 30,
+    "parameters": 283,
+    "expected_parameters": 283,
+    "output_shape": [
+      1050,
+      3
+    ]
+  },
+  {
+    "check": "initial_loss",
+    "layout": "10-10-10",
+    "passed": true,
+    "initial_loss": 1.1402047872543335,
+    "ln_classes": 1.0986122886681098
+  },
+  {
+    "check": "gradient_check",
+    "layout": "10-10-10",
+    "passed": true,
+    "tensors_checked": 8
+  },
+  {
+    "check": "overfit_small_batch",
+    "layout": "10-10-10",
+    "passed": true,
+    "points": 30,
+    "accuracy": 1.0,
+    "steps": 136
+  },
+  {
+    "check": "reproducibility",
+    "layout": "10-10-10",
+    "passed": true,
+    "losses": [
+      0.8592057824134827,
+      0.7347807288169861,
+      0.6042972207069397,
+      0.4347396790981293,
+      0.3251040577888489
+    ]
+  },
+  {
+    "check": "structure",
+    "layout": "6-6-6-6-6",
+    "passed": true,
+    "hidden_nodes": 30,
+    "parameters": 207,
+    "expected_parameters": 207,
+    "output_shape": [
+      1050,
+      3
+    ]
+  },
+  {
+    "check": "initial_loss",
+    "layout": "6-6-6-6-6",
+    "passed": true,
+    "initial_loss": 1.0777931213378906,
+    "ln_classes": 1.0986122886681098
+  },
+  {
+    "check": "gradient_check",
+    "layout": "6-6-6-6-6",
+    "passed": true,
+    "tensors_checked": 12
+  },
+  {
+    "check": "overfit_small_batch",
+    "layout": "6-6-6-6-6",
+    "passed": true,
+    "points": 30,
+    "accuracy": 1.0,
+    "steps": 82
+  },
+  {
+    "check": "reproducibility",
+    "layout": "6-6-6-6-6",
+    "passed": true,
+    "losses": [
+      0.8567067384719849,
+      0.7313500642776489,
+      0.5816976428031921,
+      0.4279381334781647,
+      0.30467933416366577
+    ]
+  },
+  {
+    "check": "beats_linear_model",
+    "layout": "30",
+    "passed": true,
+    "test_accuracy": {
+      "linear": 0.47111111879348755,
+      "30": 0.9777777791023254
+    },
+    "gain": 0.5066666603088379
+  }
+]
